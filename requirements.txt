@@ -1,0 +1,30 @@
+# Python 3.10+ (tested with Python 3.12 on Linux)
+# Clustering stages run on CPU; the data-prep stage (0) benefits from a CUDA GPU.
+#
+# Environment notes:
+#   - The paper's experiments ran on a Google Cloud n1-standard-16 instance
+#     (16 vCPUs, 60 GB RAM; NVIDIA T4 used only for embedding inference).
+#   - Reproducibility checks used numpy 2.0.2, numba 0.68.0, faiss-cpu 1.15.1
+#     (also checked with 1.14.3).
+#   - Absolute timings, and FAISS-float ratios in particular, depend on the machine
+#     and on library versions (see README, "Machine dependence").
+#   - analyses/tier1_memory.py measures peak RSS via /proc and therefore requires Linux.
+
+# --- core numerics / experiment harness ---
+numpy>=1.24               # tested with 2.0.2; pqkmeans may need numpy<2 (separate env)
+scipy>=1.10               # paired t-tests, TOST
+pandas>=2.0               # result tables / CSV
+scikit-learn>=1.3         # 20 Newsgroups loader, NMI / ARI
+numba>=0.59               # tested with 0.68.0; install the matching llvmlite
+threadpoolctl>=3.1        # BLAS diagnostics in analyses/tier1f_hardware.py
+
+# --- Stage 0: embedding inference (GPU recommended) ---
+torch>=2.1
+sentence-transformers>=3.0
+transformers>=4.44        # Qwen3-Embedding needs trust_remote_code=True
+datasets>=2.19            # MTEB clustering corpora
+huggingface-hub>=0.24     # gated-model auth for EmbeddingGemma (via HF_TOKEN)
+
+# --- optional baselines (pipeline auto-skips if absent) ---
+faiss-cpu>=1.7            # tested with 1.14.3 and 1.15.1; FAISS-float speed is machine-dependent
+pqkmeans>=1.0             # PQk-means / Bk-means (ITQ); builds a C++ extension (needs a compiler)

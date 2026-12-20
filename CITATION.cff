@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Binary K-Means with Boundary Rescoring"
+type: software
+version: 1.0.0
+date-released: 2026-12-20
+doi: "10.5281/zenodo.25455510"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25455510"
+    description: "Zenodo archive of release v1.0.0"
+license: MIT
+repository-code: "https://github.com/RitwickGhosh/Binary-KMeans-with-Boundary-Rescoring"
+authors:
+  - family-names: Ghosh
+    given-names: Ritwick
+    affiliation: NDTV
+keywords:
+  - binary embeddings
+  - K-Means clustering
+  - quantization
+  - text embeddings
+  - vector compression
+preferred-citation:
+  type: conference-paper
+  title: "Binarizing Text Embeddings for K-Means Clustering: Boundary Rescoring and the Speed--Quality--Storage Trade-off"
+  authors:
+    - family-names: Ghosh
+      given-names: Ritwick
+      affiliation: NDTV
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27)"
+  publisher:
+    name: "Association for Computing Machinery"
+  conference:
+    name: "KDD '27"
+    city: "San Jose, CA"
+    country: US
+    date-start: 2027-08-01
+    date-end: 2027-08-05
+  year: 2027
+  doi: "10.1145/3862868.3871144"
